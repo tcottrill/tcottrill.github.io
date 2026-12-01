@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features - AAE</title>
+<meta name="description" content="AAE features: Vulkan and OpenGL rendering, phosphor glow, CRT simulation, HDR, frontends, input, sound and supported platforms.">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/lightbox.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">AAE // Another Arcade Emulator</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html" aria-current="page">Features</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Features</h1>
+  <p>Vector hardware is the primary focus of AAE and is the most carefully emulated.</p>
+
+  <h2>Video and rendering</h2>
+  <ul>
+    <li><strong>Vulkan by default, OpenGL fallback.</strong> The Vulkan renderer requires Vulkan 1.3. If Vulkan cannot start, AAE falls back to OpenGL 3.3 on its own. OpenGL 3.3 is still fully supported and can be chosen with <code>renderer=opengl</code> in <code>aae.ini</code> or <code>-renderer opengl</code> for one launch.</li>
+    <li><strong>Phosphor vector glow.</strong> Bloom, beam falloff and per-vector intensity, tuned to look like a real CRT on a modern panel. The default is a dual-filter pyramid glow; the classic 8-pass blur is still selectable.</li>
+    <li><strong>CRT monitor simulation.</strong> Separate color and monochrome shader chains with shadow mask, convergence, halation and scanline controls, plus <code>.png</code> scanline overlays for the raster games.</li>
+    <li><strong>Live tuning.</strong> Glow, line width, intensity and the monitor settings can be adjusted from the in-game menus, per game. When you change a beam, glow or CRT setting the menu folds away so you tune against the live game.</li>
+    <li><strong>HDR (experimental).</strong> HDR10 output under Vulkan, with the brightest beams expanded to the display's peak. Off by default; the settings are on the VIDEO tab.</li>
+    <li><strong>DISPLAY SYNC.</strong> Atari vector boards such as Asteroids and Tempest draw 61.5 pictures a second, which a 60 Hz display cannot show without dropping one now and then. Choose LOCK TO 60 HZ (the default, the whole board runs 2.5% slower and the picture never skips) or BOARD SPEED for the real clocks.</li>
+    <li><strong>Artwork.</strong> MAME-style <code>.lay</code> artwork (bezels, overlays and scanlines) for the raster games. Vector artwork is rendered by a different system.</li>
+  </ul>
+
+  <h2>Frontends and menus</h2>
+  <ul>
+    <li><strong>Three frontend styles.</strong> CLASSIC (the original screen), WHEEL (names on a curved rail with a detail pane) and DECK (one framed panel with tabs for ALL GAMES, FAVORITES, RECENT and the main makers).</li>
+    <li><strong>Previews and details.</strong> Looping video clips or snapshots for the selected game, favorites, recently played and play counts, and year, maker and description from MAME's history.xml.</li>
+    <li><strong>Filters.</strong> FRONTEND FILTER (vector only, or vector plus black-and-white raster) and HIDE CLONES.</li>
+    <li><strong>New settings menu.</strong> Six tabs: QUICK, VIDEO, VECTOR (MONITOR for raster games), SOUND, INPUT and GAME. It works with a stick and two buttons, and the shoulder buttons also change tab.</li>
+    <li><strong>Cabinet controls.</strong> On machines with no keyboard, Start 1 becomes a shift key: Start 1 plus right opens the menu, plus down pauses, and plus Start 2 goes back and exits.</li>
+    <li><strong>Controller Guide.</strong> A drawn controller showing the button layout, coin and start mapping, and the chords.</li>
+  </ul>
+  <figure class="shot" style="max-width: 700px; margin: 0 0 24px;">
+    <img src="images/help.png" alt="The Controller Guide screen showing a drawn gamepad and its button layout">
+    <figcaption>The Controller Guide screen</figcaption>
+  </figure>
+
+  <h2>Input</h2>
+  <ul>
+    <li><strong>Every controller in SDL's gamepad database</strong> is recognized and mapped, and SDL's automapper handles pads that are not in it. Xbox, PS5 DualSense and PS4 DualShock 4 pads are supported, with rumble and system button chords.</li>
+    <li><strong>No SDL, no frameworks.</strong> AAE does not use SDL or any other third-party framework for input, rendering or audio. Only SDL's controller mapping data is used.</li>
+    <li><strong>Automatic joystick centering</strong> in Star Wars, The Empire Strikes Back and Red Baron: a centered stick stays centered from the first frame, with no drift.</li>
+    <li><strong>Analog gamepad sticks.</strong> Paddles and yokes follow how far you push; dials and trackballs move at a speed set by how far you push.</li>
+    <li><strong>Per-device settings.</strong> Each device has its own dead zone, calibration and live readout, and shows its real name.</li>
+    <li><strong>4-way games.</strong> Analog sticks act as 4-way sticks, giving one direction at a time. Tempest can run a spinner 1:1.</li>
+    <li><strong>Multi-device cabinets.</strong> Per-device mice and keyboards with friendly names, routed per player, for multi-spinner and multi-trackball cabinets.</li>
+    <li><strong>Cabinet lamps.</strong> Start-button and player lamps are driven through the keyboard LEDs.</li>
+    <li><strong>Linux and SteamOS.</strong> Pads keep their order between runs, and Steam Input no longer shows one pad as two players.</li>
+  </ul>
+
+  <h2>Sound</h2>
+  <ul>
+    <li><strong>Custom multithreaded audio engine.</strong> XAudio2 on Windows, and on Linux a native PipeWire engine with ALSA as a fallback. High-quality resampling.</li>
+    <li><strong>Stereo, surround and soundbars.</strong> Output modes for stereo, 5.1 surround and HDMI soundbars, chosen automatically or by hand, plus Off, Light and Warm audio filters.</li>
+    <li><strong>Cycle-accurate POKEY.</strong> The Atari sound chip is emulated cycle by cycle.</li>
+    <li><strong>Sega G-80 speech and sound boards.</strong> The speech board (Space Fury, Zektor, Star Trek) and the Universal Sound Board (Tac/Scan, Star Trek) are emulated rather than played from samples.</li>
+    <li><strong>Rebalanced volumes.</strong> Every game's volume was rebalanced for 2.5, and the sliders follow a new curve.</li>
+  </ul>
+
+  <h2>Under the hood</h2>
+  <ul>
+    <li><strong>C++ driver registry.</strong> Add or remove a game by adding or removing a single driver.</li>
+    <li><strong>Split core.</strong> The emulation core builds as its own library with no window, sound or input dependencies, which is what made the Linux port possible.</li>
+    <li><strong>Driver accuracy.</strong> CPU and sound clocks come from the board crystals, and controls and DIP switches are checked against current MAME.</li>
+  </ul>
+
+  <h2>Platforms</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">Platform</th><th scope="col">Status</th><th scope="col">Renderer</th><th scope="col">Video and audio</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Windows 10/11 x64</th><td>Primary</td><td>Vulkan (default) or OpenGL</td><td>XAudio2</td></tr>
+        <tr><th scope="row">Windows 7 x64</th><td>Tested</td><td>OpenGL</td><td>XAudio2</td></tr>
+        <tr><th scope="row">SteamOS (Steam Deck, Steam Machine)</th><td>Primary Linux target</td><td>Vulkan</td><td>Native Wayland (X11 fallback), PipeWire (ALSA fallback)</td></tr>
+        <tr><th scope="row">Desktop Linux (x86_64, aarch64)</th><td>Supported</td><td>Vulkan or OpenGL</td><td>Native Wayland (X11 fallback), PipeWire (ALSA fallback)</td></tr>
+        <tr><th scope="row">Raspberry Pi 5 (aarch64)</th><td>Supported</td><td>Vulkan only</td><td>Native Wayland (X11 fallback), PipeWire (ALSA fallback)</td></tr>
+        <tr><th scope="row">Raspberry Pi 4</th><td>Untested</td><td>Vulkan only, if the driver offers 1.3</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On the Raspberry Pi, Vulkan 1.3 is required: Mesa's OpenGL support there is too old for the OpenGL renderer. The new pyramid glow does not look good on the Pi and the classic glow is too expensive to run there, so the Pi gets concessions to run at full speed. See the <a href="faq.html">FAQ</a> for the Vulkan 1.3 requirement.</p>
+  <p>Ready to try it? <a href="downloads.html">Go to Downloads</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>ROMs not included.</strong> You must supply your own legally obtained arcade ROMs. AAE uses current M.A.M.E (TM) ROM names.</p>
+    <p>AAE is licensed under the GNU General Public License v3.0. The GPL covers AAE's own source only.</p>
+    <p>AAE is based on early <a href="https://www.mamedev.org/">M.A.M.E (TM)</a> (0.29 to .90). All MAME code used in this project remains the copyright of the MAME team and the original authors. I thank everyone who has worked on MAME.</p>
+    <p><a href="https://github.com/tcottrill/AAE">AAE on GitHub</a> &middot; <a href="https://ko-fi.com/timcottrill">Support AAE on Ko-fi</a></p>
+  </div>
+</footer>
+</body>
+</html>

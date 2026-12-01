@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games - AAE</title>
+<meta name="description" content="AAE emulates 162 games, vector games first: Atari, Cinematronics and Sega G-80 vector classics, plus a few raster games for fun.">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/lightbox.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">AAE // Another Arcade Emulator</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="games.html" aria-current="page">Games</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Games</h1>
+  <p>AAE runs 162 games. Vector games are the whole reason AAE exists and are the most carefully emulated. A handful of raster games came along for the ride, purely for fun.</p>
+  <div class="frame notice">
+    <p><strong>ROMs are not included.</strong> You supply your own, using current MAME ROM names. See <a href="downloads.html">Downloads</a>.</p>
+  </div>
+
+  <h2>Vector games</h2>
+  <div class="cards">
+    <div class="frame">
+      <h3>Atari vector</h3>
+      <p>Asteroids, Asteroids Deluxe, Lunar Lander, Tempest, Battlezone, Red Baron, Gravitar, Space Duel, Black Widow, Quantum, Lunar Battle, Bradley Trainer, Star Wars and The Empire Strikes Back.</p>
+    </div>
+    <div class="frame">
+      <h3>Cinematronics vector</h3>
+      <p>Star Castle, RipOff, Armor Attack, Warrior, Solar Quest, War of the Worlds, Tail Gunner, Space Wars, Sundance, Speed Freak and Boxing Bugs.</p>
+    </div>
+    <div class="frame">
+      <h3>Sega G-80 vector</h3>
+      <p>Space Fury, Zektor, Tac/Scan, Star Trek and Eliminator. New in 2.5: the speech board and the Universal Sound Board are emulated.</p>
+    </div>
+    <div class="frame">
+      <h3>Other vector</h3>
+      <p>Aztarac, Omega Race, Cosmic Chasm, Top Gunner, and Major Havoc including Major Havoc: The Promised End (now 1.04, plus its Tournament edition).</p>
+    </div>
+    <div class="frame">
+      <h3>Homebrew</h3>
+      <p>Clay Cowgill's Tempest Multigame, Tempest Tubes, Battlezone Plus and Vector Breakout. New in 2.5: Galkon and Attack Vektor by Jeff Mathews, which run on the Star Trek hardware and also need <code>startrek.zip</code>.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <figure class="shot"><img src="images/Aztarac.png" alt="Aztarac"></figure>
+    <figure class="shot"><img src="images/astdelux.webp" alt="Asteroids Deluxe"></figure>
+    <figure class="shot"><img src="images/esb.png" alt="Star Wars: The Empire Strikes Back"></figure>
+    <figure class="shot"><img src="images/llander_1.png" alt="Lunar Lander with in-game artwork drawn by a ROM patch"></figure>
+  </div>
+  <p>Lunar Lander has in-game artwork: a ROM patch draws the mission and status on screen, so you can see what you are flying without a bezel. It is controlled by a dipswitch and is on by default. It has not been tested on a real PCB.</p>
+
+  <h2>Raster games, for fun</h2>
+  <p>Somewhere along the way the renderer grew a raster path. These are not the mission, but they run, many with current MAME <code>.lay</code> artwork: Warlords, Galaxian, Galaga, Bosconian, Pac-Man, Ms. Pac-Man, Jr. Pac-Man, Super Pac-Man, Millipede, Centipede, Missile Command, Mappy, Dig Dug, Rally-X, Gyruss, Phoenix, Pleiads, Xevious, Space Invaders and more.</p>
+  <figure class="shot" style="max-width: 700px; margin: 0 0 24px;">
+    <img src="images/warlords.webp" alt="Warlords, a raster game, running in AAE">
+    <figcaption>Warlords, a non-vector game, just for fun</figcaption>
+  </figure>
+
+  <h2>The full list</h2>
+  <p>The complete list of games is on GitHub: <a href="https://github.com/tcottrill/AAE/blob/main/x64/Release/AAE%20All%20Games%20List.txt">AAE All Games List</a>. The game list inside AAE shows everything the build you are running supports.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>ROMs not included.</strong> You must supply your own legally obtained arcade ROMs. AAE uses current M.A.M.E (TM) ROM names.</p>
+    <p>AAE is licensed under the GNU General Public License v3.0. The GPL covers AAE's own source only.</p>
+    <p>AAE is based on early <a href="https://www.mamedev.org/">M.A.M.E (TM)</a> (0.29 to .90). All MAME code used in this project remains the copyright of the MAME team and the original authors. I thank everyone who has worked on MAME.</p>
+    <p><a href="https://github.com/tcottrill/AAE">AAE on GitHub</a> &middot; <a href="https://ko-fi.com/timcottrill">Support AAE on Ko-fi</a></p>
+  </div>
+</footer>
+</body>
+</html>
