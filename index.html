@@ -3,129 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AAE - Another Arcade Emulator</title>
-<meta name="description" content="AAE is an emulator for classic vector arcade games with phosphor-style glow, for Windows, SteamOS, Linux and Raspberry Pi 5.">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/lightbox.js" defer></script>
+<title>AAE has moved to www.aae-emulator.com</title>
+<link rel="canonical" href="https://www.aae-emulator.com/">
+<meta http-equiv="refresh" content="0; url=https://www.aae-emulator.com/">
+<meta name="robots" content="noindex">
+<script>location.replace('https://www.aae-emulator.com/' + location.hash);</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #03060c; color: #bed7f0; font: 17px/1.6 system-ui, "Segoe UI", sans-serif; text-align: center; padding: 24px; }
+  a { color: #ffd75f; }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">AAE // Another Arcade Emulator</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="games.html">Games</a></li>
-        <li><a href="downloads.html">Downloads</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="wrap">
-  <section class="hero">
-    <img class="logo" src="images/aae-logo.png" alt="AAE - Another Arcade Emulator">
-    <h1>Vector arcade games, glowing the way they should</h1>
-    <p class="tagline">AAE is a phosphor-accurate emulator for classic vector arcade games, rebuilt from the ground up and now at version 2.5.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/tcottrill/AAE/releases/latest">Download AAE 2.5</a>
-      <a class="button alt" href="downloads.html">Which package?</a>
-    </div>
-  </section>
-
-  <h2>What's new in 2.5</h2>
-  <p>The biggest update AAE has had. These are the highlights.</p>
-  <div class="cards">
-    <div class="frame">
-      <h3>Experimental HDR</h3>
-      <p>Vector games can output HDR10 under Vulkan. On an HDR display the brightest beams are pushed to the screen's peak brightness. Off by default and still experimental.</p>
-    </div>
-    <div class="frame">
-      <h3>WHEEL and DECK frontends</h3>
-      <p>Two new styles next to CLASSIC, with looping video or snapshot previews, favorites, recently played games, and year, maker and history from MAME's history.xml.</p>
-    </div>
-    <div class="frame">
-      <h3>New settings menu</h3>
-      <p>Redesigned as six tabs: QUICK, VIDEO, VECTOR, SOUND, INPUT and GAME. It works from a stick and two buttons, and folds away while you tune beam or glow settings.</p>
-    </div>
-    <div class="frame">
-      <h3>Input, rebuilt</h3>
-      <p>Automatic joystick centering in Star Wars, The Empire Strikes Back and Red Baron, analog gamepad sticks, per-device calibration, and every controller in SDL's gamepad database.</p>
-    </div>
-    <div class="frame">
-      <h3>Sega G-80 overhauled</h3>
-      <p>The speech board (Space Fury, Zektor, Star Trek) and the Universal Sound Board (Tac/Scan, Star Trek) are now emulated instead of played from samples.</p>
-    </div>
-    <div class="frame">
-      <h3>Driver cleanup</h3>
-      <p>Half of all drivers were reworked: clocks from the board crystals, controls and DIP switches checked against current MAME, and every game's volume rebalanced.</p>
-    </div>
-    <div class="frame">
-      <h3>New games</h3>
-      <p>Galkon and Attack Vektor, two Sega G-80 homebrew games by Jeff Mathews, plus Major Havoc: The Promised End 1.04 and its Tournament edition.</p>
-    </div>
-  </div>
-
-  <div class="grid-2">
-    <figure class="shot">
-      <img src="images/wheel_frontend.png" alt="The WHEEL frontend: game names on a curved rail with a detail pane">
-      <figcaption>The WHEEL frontend (new)</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="images/deck_frontend.png" alt="The DECK frontend: one framed panel with tabs">
-      <figcaption>The DECK frontend (new)</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="images/classic_frontend.png" alt="The CLASSIC frontend: a centered list of games with a ship on each side of the selected one">
-      <figcaption>The CLASSIC frontend</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="images/settings_menu.png" alt="The new settings menu with its tabs, over a running game">
-      <figcaption>The new settings menu</figcaption>
-    </figure>
-  </div>
-
-  <p>Before you play: the volume sliders follow a new curve, so set yours again. The log file is now <code>aae_log.txt</code>. Everything else is in the <a href="https://github.com/tcottrill/AAE/releases/latest">release notes</a>.</p>
-
-  <h2>What AAE is</h2>
-  <div class="frame">
-    <p>AAE started in 2008 as a derivative of early MAME, built for my own amusement and learning. The point was to make vector arcade games look right: glowing, phosphor-soft beams instead of flat lines.</p>
-    <p>After sitting untouched for most of 17 years, it has been rebuilt. <strong>The audio engine, input, frame timing, rendering pipeline, ROM loader and every CPU core except the Cinematronics CCPU are now custom, non-MAME code.</strong></p>
-    <p>It is built to run in a dedicated arcade cabinet, or on the couch with a large flatscreen and an Xbox or PlayStation controller. Vector games are the main focus; a handful of raster games came along for fun.</p>
-    <p>AAE does not include any ROMs. You supply your own legally obtained sets. <a href="features.html">See all features</a> or <a href="games.html">browse the games</a>.</p>
-  </div>
-  <div class="grid-2">
-    <figure class="shot">
-      <img src="images/Aztarac.png" alt="Aztarac running in AAE">
-    </figure>
-    <figure class="shot">
-      <img src="images/esb.png" alt="Star Wars: The Empire Strikes Back running in AAE">
-    </figure>
-    <figure class="shot">
-      <img src="images/mhavocpe.png" alt="Major Havoc: The Promised End running in AAE">
-    </figure>
-    <figure class="shot">
-      <img src="images/astdelux.webp" alt="Asteroids Deluxe running in AAE">
-    </figure>
-  </div>
-
-  <div class="actions">
-    <a class="button" href="https://github.com/tcottrill/AAE/releases/latest">Download AAE 2.5</a>
-    <a class="button alt" href="https://ko-fi.com/timcottrill">Support AAE on Ko-fi</a>
-  </div>
-  <p class="support-note">AAE is free and open source. If you enjoy it, a coffee helps keep it going.</p>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p><strong>ROMs not included.</strong> You must supply your own legally obtained arcade ROMs. AAE uses current M.A.M.E (TM) ROM names.</p>
-    <p>AAE is licensed under the GNU General Public License v3.0. The GPL covers AAE's own source only.</p>
-    <p>AAE is based on early <a href="https://www.mamedev.org/">M.A.M.E (TM)</a> (0.29 to .90). All MAME code used in this project remains the copyright of the MAME team and the original authors. I thank everyone who has worked on MAME.</p>
-    <p><a href="https://github.com/tcottrill/AAE">AAE on GitHub</a> &middot; <a href="https://ko-fi.com/timcottrill">Support AAE on Ko-fi</a></p>
-  </div>
-</footer>
+<p>AAE (Another Arcade Emulator) has moved to<br><a href="https://www.aae-emulator.com/">www.aae-emulator.com</a></p>
 </body>
 </html>

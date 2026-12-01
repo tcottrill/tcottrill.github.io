@@ -1,5 +1,4 @@
-# AAE website
+# tcottrill.github.io
 
-The website for [AAE (Another Arcade Emulator)](https://github.com/tcottrill/AAE), served at https://tcottrill.github.io/.
-
-Plain HTML and CSS, no build step. The pages are edited in the AAE project and copied here.
+This address redirects to the AAE (Another Arcade Emulator) website, https://www.aae-emulator.com/.
+The site itself lives in the [aae-emulator](https://github.com/tcottrill/aae-emulator) repository.
